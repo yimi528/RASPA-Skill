@@ -34,3 +34,13 @@ Before posting, check the entire diff including filenames, screenshots and gener
 The project uses the [MIT license](LICENSE). Submit only material you may contribute under the applicable terms. Preserve third-party notices. Follow the [code of conduct](CODE_OF_CONDUCT.md).
 
 Git history and pull requests document software contributions. [CITATION.cff](CITATION.cff) describes how to cite the software. Authorship of any research paper is assessed separately for that paper under its venue's criteria. Opening an issue or merging a PR neither guarantees nor waives authorship. If a collaboration grows into research, discuss roles, attribution and publication plans early, record contributions and revisit them before submission.
+
+## How the advisory PR review works
+
+Open **Actions → Advisory PR review → Summary** for the reviewed head commit. The workflow reads PR file metadata and patch text through GitHub and runs the checker from the base commit. Maintainers can also choose **Run workflow** on `main` and enter a PR number. The separate **Offline tests** workflow runs the tests. A successful advisory job means the job ran, not that the code is correct.
+
+The [checker](.github/review.py) uses deterministic rules. It flags possible private artifacts, credential-like strings, incomplete patches and changes to tests. It prompts a person to check scientific assumptions, scheduler behavior or workflow permissions when relevant. The report uses file positions in GitHub's API response and line numbers, without reproducing changed lines. It inspects at most 500 files. Large patches and binaries may be missing. An unavailable or stale diff requires a fresh review.
+
+**The maintainer decides.** The workflow has read-only permissions. It does not submit a review, post a comment, merge, close or modify a PR. Do not treat its summary as a required approval or as a guarantee that a public diff is free of sensitive information. Inspect the actual diff, the offline test outcome and the scientific assumptions before merging. Review changes to Actions workflows before authorizing first-time contributor runs.
+
+For a false alarm, check the relevant line privately and disregard the finding if justified. For a missed problem, add a synthetic regression case to `tests/test_review.py` and adjust the rule. Run `python3 -B -m unittest discover -s tests -p test_review.py -v`. Never paste a suspected secret into a report. To pause the advisory job, choose **Actions → Advisory PR review → … → Disable workflow**. Leave **Offline tests** enabled.

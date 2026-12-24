@@ -6,6 +6,14 @@ RASPA-Skill 用于审计 RASPA3 吸附模拟参数、准备高通量计算和核
 
 **验证范围**　已在本地用 RASPA 3.0.18 和合成数据完成试算，并在真实 Slurm 队列上验证了只读监控。提交和故障处理使用模拟调度器测试。尚未评测集群吞吐量和真实材料预测的准确性。
 
+## 安装 v0.1.0
+
+如需在 Codex 中使用固定版本，请确保目标目录尚未使用，保留已有安装。详见[版本说明](CHANGELOG.md)和[审查规则](CONTRIBUTING.md#how-the-advisory-pr-review-works)。自动审查仅提供复核线索，是否合并由维护者决定。
+
+```sh
+git clone --branch v0.1.0 --depth 1 https://github.com/yimi528/RASPA-Skill.git "$HOME/.codex/skills/raspa-skill"
+```
+
 ## 无需超算的快速体验
 
 审计、生成计划和离线测试只需 Python 3.9 以上版本和标准库。

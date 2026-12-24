@@ -6,6 +6,14 @@ A research skill for auditing RASPA3 adsorption studies and running high-through
 
 **Validation status.** Local tests cover RASPA 3.0.18 with synthetic inputs. Read-only monitoring has run against a live Slurm queue. Submission and fault handling have been tested with a simulated scheduler. Cluster throughput and the accuracy of material predictions have not been benchmarked.
 
+## Install v0.1.0
+
+For a versioned Codex installation, run the following command with an unused destination. Keep an existing installation intact. See the [release notes](CHANGELOG.md) and [review policy](CONTRIBUTING.md#how-the-advisory-pr-review-works). The advisory checker provides evidence for maintainers. Only a human decides whether to merge.
+
+```sh
+git clone --branch v0.1.0 --depth 1 https://github.com/yimi528/RASPA-Skill.git "$HOME/.codex/skills/raspa-skill"
+```
+
 ## Try it without a cluster
 
 Python 3.9+ and the standard library are enough to audit inputs, prepare a plan and run the offline tests.

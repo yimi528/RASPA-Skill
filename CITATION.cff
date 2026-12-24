@@ -2,6 +2,8 @@ cff-version: 1.2.0
 message: "Please cite RASPA-Skill if you use this software. Include the commit or release used in your analysis and cite the simulation engine and scientific models separately."
 title: "RASPA-Skill"
 type: software
+version: "0.1.0"
+date-released: "2026-12-24"
 authors:
   - name: "yimi528"
     website: "https://github.com/yimi528"

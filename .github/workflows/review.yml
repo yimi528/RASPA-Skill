@@ -1,0 +1,30 @@
+name: Advisory PR review
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      number:
+        description: Pull request number
+        type: string
+        required: true
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  advisory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          persist-credentials: false
+          sparse-checkout: .github
+      - name: Inspect changed lines and write an advisory summary
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.number }}
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: python3 -I -B .github/review.py
